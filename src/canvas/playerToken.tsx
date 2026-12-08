@@ -8,10 +8,12 @@ interface PlayerTokenProps {
   player: Player
   transform: ViewportTransform;
   bounds: ImageBounds;
+  hasBall: boolean;
+  intuitiveMode: boolean;
   onMove: (playerId: string, newPos: { x: number; y: number }) => void;
 }
 
-export function PlayerToken({ player, transform, bounds, onMove }: PlayerTokenProps) {
+export function PlayerToken({ player, transform, bounds, hasBall, intuitiveMode, onMove }: PlayerTokenProps) {
   const screenPos = courtToScreen(player.position, transform);
   const radiusPx = PLAYER_RADIUS_CM * transform.scale;
   const teamStyle = TEAM_STYLES[player.team];
@@ -52,6 +54,14 @@ export function PlayerToken({ player, transform, bounds, onMove }: PlayerTokenPr
         verticalAlign="middle"
         listening={false}
       />
+      {hasBall && !intuitiveMode && (
+      <Circle
+        radius={radiusPx + 5}
+        stroke={teamStyle.stroke}
+        strokeWidth={1.5}
+        listening = {false}
+        />
+      )}
     </Group>
   );
 }

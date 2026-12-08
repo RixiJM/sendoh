@@ -8,6 +8,7 @@ export function Board(){
 
     const play = usePlayStore((state) => state.play);
     const movePlayer = usePlayStore((state) => state.movePlayer);
+    const intuitiveMode = usePlayStore((state) => state.intuitiveMode);
 
     const width = 900;
     const height = 700;
@@ -25,6 +26,8 @@ export function Board(){
                 player={player}
                 transform={transform}
                 bounds={bounds}
+                hasBall={player.id === play.ballCarrierId}
+                intuitiveMode={intuitiveMode}
                 onMove={movePlayer}
             />
         ))}

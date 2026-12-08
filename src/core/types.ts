@@ -22,4 +22,5 @@ export interface Play {
     id: string;
     title: string;
     players: Player[];
+    ballCarrierId: string | null;
 }

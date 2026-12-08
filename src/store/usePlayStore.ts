@@ -14,6 +14,7 @@ function clampToCourt(pos: {x: number, y: number}) {
 const initialPlay: Play = {
     id: '5-out',
     title: 'Hello Sendoh!',
+    ballCarrierId: 'player1',
     players: [{
         id: 'player1',
         number: '1',
@@ -45,11 +46,15 @@ const initialPlay: Play = {
 interface PlayStore {
     play: Play;
     movePlayer: (playerId: string, position: Point) => void;
+    intuitiveMode: boolean;
+    toggleIntuitiveMode: () => void;
+    setBallCarrier: (playerId: string | null) => void;
 }
 
 export const usePlayStore = create<PlayStore>()((set) => ({
 
         play: initialPlay,
+        intuitiveMode: false,
 
         movePlayer: (playerId, newPosition)=>
             set((state) => ({
@@ -57,7 +62,18 @@ export const usePlayStore = create<PlayStore>()((set) => ({
                     ...state.play,
                 players: state.play.players.map(( player ) => 
                 player.id === playerId ? { ...player, position: clampToCourt(newPosition) } : player
-            ),
-        },
-    })),
+                ),
+            },
+        })),
+        toggleIntuitiveMode: ()=>
+            set((state) => ({
+                intuitiveMode: !state.intuitiveMode, 
+            })),
+        setBallCarrier: (playerId) =>
+            set((state) => ({
+                play: {
+                    ...state.play,
+                ballCarrierId: playerId,
+            },
+        })),
 }));
