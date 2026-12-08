@@ -1,5 +1,5 @@
 import { Group, Circle, Text } from 'react-konva';
-import { PLAYER_RADIUS_CM } from '../core/courtConstants';
+import { PLAYER_RADIUS_CM, TEAM_STYLES } from '../core/courtConstants';
 import { courtToScreen, screenToCourt } from '../core/coordinates';
 import { type ViewportTransform, type Player } from '../core/types';
 import { type ImageBounds } from './CourtBackground';
@@ -14,6 +14,7 @@ interface PlayerTokenProps {
 export function PlayerToken({ player, transform, bounds, onMove }: PlayerTokenProps) {
   const screenPos = courtToScreen(player.position, transform);
   const radiusPx = PLAYER_RADIUS_CM * transform.scale;
+  const teamStyle = TEAM_STYLES[player.team];
 
   return (
     <Group
@@ -34,15 +35,15 @@ export function PlayerToken({ player, transform, bounds, onMove }: PlayerTokenPr
     >
       <Circle
         radius={radiusPx}
-        fill="#1d4ed8"
-        stroke="#ffffff"
+        fill={teamStyle.fill}
+        stroke={teamStyle.stroke}
         strokeWidth={2}
       />
       <Text
         text={String(player.number ?? '')}
         fontSize={radiusPx * 0.95}
         fontStyle="bold"
-        fill="#ffffff"
+        fill={teamStyle.number}
         width={radiusPx * 2}
         height={radiusPx * 2}
         offsetX={radiusPx}

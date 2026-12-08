@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import type { Play, Point} from '../core/types';
-import { COURT_WIDTH_CM, HALF_COURT_HEIGHT_CM } from '../core/courtConstants';
+import { COURT_WIDTH_CM, HALF_COURT_HEIGHT_CM, PLAYER_RADIUS_CM } from '../core/courtConstants';
 
-export const PLAYER_RADIUS_CM = 0
+
 
 function clampToCourt(pos: {x: number, y: number}) {
     return {
@@ -12,14 +12,33 @@ function clampToCourt(pos: {x: number, y: number}) {
 }
 
 const initialPlay: Play = {
-    id: 'play-1',
+    id: '5-out',
     title: 'Hello Sendoh!',
     players: [{
         id: 'player1',
         number: '1',
         team: 'offense',
-        position: { x:750, y:700 }
-        }
+        position: { x:750, y:800 }},
+        {id: 'player2',
+        number: '2',
+        team: 'offense',
+        position: { x:350, y:700 }
+        },
+        {
+        id: 'player3',
+        number: '3',
+        team: 'offense',
+        position: { x:1150, y:700 }},
+        {
+        id: 'player4',
+        number: '4',
+        team: 'offense',
+        position: { x:50, y:120 }},
+        {
+        id: 'player5',
+        number: '5',
+        team: 'offense',
+        position: { x:1450, y:120 }}
     ]
 }
 
