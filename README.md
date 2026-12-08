@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# SENDOH — Interactive Basketball Tactical Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Sendoh** is an interactive basketball play-diagramming and animation web application inspired by *The Hoops Geek*.
 
-Currently, two official plugins are available:
+Unlike rigid, strictly step-based playbooks, Sendoh aims to offer flexible animation flows and a continuous, "as played in real time" visualization of basketball actions, while remaining fast and intuitive for coaches on the sideline or during film sessions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Current Features (v0.1 — Core Canvas & State)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **FIBA Half-Court Coordinate Engine:** Decouples logical court dimensions (in centimeters, `1500 × 1400 cm`) from screen pixels via dynamic viewport scaling and boundary clamping.
+- **Interactive Player Tokens:** Draggable player markers styled dynamically by team (`offense` / `defense`) with court boundary enforcement.
+- **Dual Ball-Carrier Visualization:** Toggleable view mode (`Intuitive Mode`) that switches seamlessly between:
+  - **Intuitive Mode (ON):** Renders a physical basketball tracking the ball carrier in real time.
+  - **Tactical Notation Mode (OFF):** Renders a classic concentric ring around the ball handler.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Tech Stack & Architecture
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+- **UI & Framework:** React + TypeScript + Vite
+- **2D Canvas Rendering:** Konva (`react-konva`)
+- **State Management:** Zustand (single source of truth for play state, player coordinates, ball possession, and view settings)
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Project Structure
+```text
+src/
+├── canvas/          # Konva rendering layer (Board, CourtBackground, PlayerToken)
+├── core/            # Domain types, FIBA court constants, and cm-to-px coordinate math
+├── store/           # Zustand store (usePlayStore) and state mutations
+└── App.tsx          # DOM toolbar controls and canvas layout
